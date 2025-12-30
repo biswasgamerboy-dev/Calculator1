@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top, #1a1a2e, #000);
+}
+
+.wrapper{
+    width:100%;
+    max-width:380px;
+}
+
+.calculator{
+    width:100%;
+    height:100vh;
+    background: linear-gradient(145deg,#111,#222);
+    border-radius:25px;
+    padding:20px;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.8),
+        inset 0 0 20px rgba(255,255,255,0.05);
+    display:flex;
+    flex-direction:column;
+}
+
+.display{
+    height:22%;
+    background: rgba(0,0,0,0.6);
+    border-radius:20px;
+    padding:15px;
+    color:#0ff;
+    font-size:2.5rem;
+    text-align:right;
+    overflow-x:auto;
+    box-shadow: inset 0 0 15px rgba(0,255,255,0.3);
+}
+
+.buttons{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+button{
+    font-size:1.4rem;
+    color:#fff;
+    border-radius:15px;
+    border:2px solid rgba(255,255,255,0.15);
+    background: linear-gradient(145deg,#2a2a2a,#1a1a1a);
+    box-shadow:
+        0 8px 15px rgba(0,0,0,0.6),
+        inset 0 0 5px rgba(255,255,255,0.1);
+    cursor:pointer;
+    transition:all 0.15s ease;
+}
+
+button:active{
+    transform:translateY(4px) scale(0.97);
+}
+
+.operator{ color:#ff9f1c; }
+
+.equal{
+    grid-column: span 2;
+    background: linear-gradient(145deg,#00bcd4,#0097a7);
+    color:#000;
+    font-weight:bold;
+}
+
+.clear{
+    background: linear-gradient(145deg,#ff4d4d,#c62828);
+}
+
+/* BRAND TEXT */
+.brand-text{
+    text-align:center;
+    margin-top:12px;
+    font-size:1.2rem;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+.brand-text span{
+    display:inline-block;
+    animation: rainbow 2s infinite linear;
+}
+
+@keyframes rainbow{
+    0%{ color:#ff004c; }
+    20%{ color:#ff9f1c; }
+    40%{ color:#ffe600; }
+    60%{ color:#00ffea; }
+    80%{ color:#7a5cff; }
+    100%{ color:#ff00ea; }
+}
+
+/* SOCIAL LINKS */
+.socials{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-top:12px;
+}
+
+.socials a{
+    text-decoration:none;
+    text-align:center;
+    padding:8px;
+    border-radius:12px;
+    border:2px solid;
+    font-size:0.85rem;
+    font-weight:700;
+    transition:0.2s;
+}
+
+.socials a:active{
+    transform:scale(0.95);
+}
+
+.yt{ color:#ff0000; border-color:#ff0000; }
+.ig{ color:#ff00ea; border-color:#ff00ea; }
+.tg{ color:#00c8ff; border-color:#00c8ff; }
+.wa{ color:#00ff7f; border-color:#00ff7f; }
+
+@media(max-width:480px){
+    .calculator{ border-radius:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<div class="calculator">
+
+    <div id="display" class="display">0</div>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="deleteLast()">⌫</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+        <button class="operator" onclick="appendValue('×')">×</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="appendValue('.')">.</button>
+
+        <button onclick="appendValue('0')">0</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <!-- BRAND INSIDE FRAME -->
+    <div class="brand-text" id="brand"></div>
+
+    <!-- SOCIAL LINKS -->
+    <div class="socials">
+        <a class="yt" href="https://www.youtube.com/@Gamerboy.Rs45" target="_blank">YouTube</a>
+        <a class="yt" href="https://www.youtube.com/@Gamerboy.Rs45-x3w" target="_blank">YouTube2</a>
+        <a class="ig" href="https://www.instagram.com/gamerboy.rs45" target="_blank">Instagram</a>
+        <a class="tg" href="https://t.me/IndianGameDeveloperGamerboyRs45" target="_blank">Telegram</a>
+        <a class="wa" href="https://whatsapp.com/channel/0029Vb3ET5tAYlUH4D7b2U11" target="_blank">WhatsApp</a>
+    </div>
+
+</div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function appendValue(value){
+    display.innerText === "0"
+    ? display.innerText = value
+    : display.innerText += value;
+}
+
+function clearDisplay(){ display.innerText = "0"; }
+
+function deleteLast(){
+    display.innerText = display.innerText.slice(0,-1) || "0";
+}
+
+function calculate(){
+    try{ display.innerText = eval(display.innerText); }
+    catch{ display.innerText = "Error"; }
+}
+
+/* BRAND AUTO COLOR */
+const text = "GAMERBOY.RS45";
+const brand = document.getElementById("brand");
+
+[...text].forEach((c,i)=>{
+    const s = document.createElement("span");
+    s.innerText = c;
+    s.style.animationDelay = `${i*0.15}s`;
+    brand.appendChild(s);
+});
+</script>
+
+</body>
+</html>
